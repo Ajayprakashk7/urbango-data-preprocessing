@@ -1,7 +1,6 @@
 # ============================================================
 # URBANGO - ASSIGNMENT 1
 # DSE ZG505 - Preprocessing for AI-Ready Data
-# Student: 2026nd04174@wilp.bits-pilani.ac.in
 # ============================================================
 
 import os
@@ -15,14 +14,14 @@ import pandas as pd
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsRegressor
 
-warnings.filterwarnings("ignore")
+
 
 
 # ============================================================
 # 0. BASIC SETTINGS
 # ============================================================
 
-WORKSPACE = os.path.expanduser("~/workspace")
+WORKSPACE = os.path.expanduser(os.environ.get("URBANGO_WORKSPACE", "~/workspace"))
 
 CLEANED_FILE = os.path.join(
     WORKSPACE,
@@ -50,40 +49,8 @@ if not os.path.exists(manifest_path):
         "Run ./Assignment_A1 first."
     )
 
-csv_files = []
-
-for file in glob.glob(os.path.join(WORKSPACE, "*.csv")):
-    filename = os.path.basename(file)
-
-    # Do not accidentally use our final cleaned dataset
-    if filename != "UrbanGo_A1_cleaned.csv":
-        csv_files.append(file)
-
-if len(csv_files) == 0:
-    raise FileNotFoundError(
-        "ERROR: No RAW CSV dataset found in ~/workspace."
-    )
-
-if len(csv_files) > 1:
-    print("WARNING: Multiple CSV files found:")
-    for f in csv_files:
-        print("   ", os.path.basename(f))
-
-    # Prefer the CSV that matches the institutional email
-    email_csv = [
-        f for f in csv_files
-        if "2026nd04174@wilp.bits-pilani.ac.in" in os.path.basename(f)
-    ]
-
-    if len(email_csv) == 1:
-        raw_file = email_csv[0]
-    else:
-        raise RuntimeError(
-            "ERROR: More than one possible RAW CSV exists. "
-            "Do not guess. Check ~/workspace."
-        )
-else:
-    raw_file = csv_files[0]
+from input_selection import select_input
+raw_file = select_input(WORKSPACE, os.environ.get("URBANGO_INPUT"))
 
 
 # ============================================================

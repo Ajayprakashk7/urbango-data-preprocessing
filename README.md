@@ -41,14 +41,11 @@ Generated a comprehensive HTML profiling report (`profiling_report.html`) to ide
 
 ## 📂 Repository Structure
 *   `Assignment_A1_solution.py`: The core Python script containing the entire end-to-end preprocessing pipeline.
-*   `UrbanGo_A1_cleaned.csv`: The final, AI-ready dataset output by the pipeline.
-*   `profiling_report.html`: The extensive YData data profiling report highlighting the initial data quality issues.
-*   `Part3_scorecard.txt`: The verified model performance scorecard.
-*   `Assignment1_Report.docx`: Detailed project report.
+Keep the original execution manifest, raw input and generated reports locally. Set `URBANGO_WORKSPACE` to the input directory and `URBANGO_INPUT` to the raw CSV filename.
 
 ## 🧑‍💻 Author
 **Ajay Prakash**
 * **Education:** M.Tech in Data Science and Engineering, BITS Pilani
 * **Portfolio:** [ajayprakash.dev](https://ajayprakash.dev)
-* **Student ID:** `2026nd04174@wilp.bits-pilani.ac.in`
+
 * **License:** This project is licensed under the MIT License.
