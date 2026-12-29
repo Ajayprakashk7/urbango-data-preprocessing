@@ -19,3 +19,10 @@ venv.bak/
 .DS_Store
 .AppleDouble
 .LSOverride
+
+# Local coursework inputs and reports
+/*.csv
+/A1_execution_manifest.json
+/Assignment1_Report.docx
+/Part3_scorecard.txt
+/profiling_report.html
